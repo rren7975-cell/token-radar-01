@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by a peer-fitted value model</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="sub" id="subline">Pre-token protocols ranked by implied launch value</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="model" id="model"></section>
+
+<div class="controls" role="search">
+  <input id="q" type="search" placeholder="Search name or slug" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+  <label class="check"><input id="early" type="checkbox"> Below the $50M floor only</label>
+  <span class="count" id="count"></span>
+</div>
+
+<main class="layout">
+  <div class="boardwrap">
+    <table class="board" id="board">
+      <thead><tr>
+        <th data-k="rank" class="num">#</th>
+        <th data-k="name">Protocol</th>
+        <th data-k="category">Category</th>
+        <th data-k="tvl_usd" class="num">TVL</th>
+        <th data-k="change_7d" class="num">7d</th>
+        <th data-k="age_days" class="num">Age</th>
+        <th data-k="implied_value_usd" class="num">Implied value</th>
+        <th data-k="ratio" class="num">Value / TVL</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <aside class="detail" id="detail" aria-live="polite"></aside>
+</main>
+
+<section class="live">
+  <h2>Already trading — set aside, at the market's own values</h2>
+  <p class="note">These protocols record a token, so the radar does not rank them: it shows the market
+  cap the market itself gives them. They are also the peers the value model is fitted on.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+
+<footer>
+  <p>Implied value is this board's own claim about what a launch would be worth if the protocol's
+  record stayed as it is; it is not a prediction that a token will be issued. A protocol is listed as
+  recording no token when DefiLlama's record carries none — that is a statement about the record, not
+  proof that no token exists. Snapshot: <span id="src"></span>.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
